@@ -66,8 +66,9 @@ h1, h2, h3 {
 .stTextInput input,
 .stNumberInput input,
 .stSelectbox div[data-baseweb="select"] {
-    background-color: black;
-    border-radius: 8px;
+    background-color: white;
+color: black;
+border-radius: 8px;
 }
 
 /* Cards */
