@@ -66,9 +66,8 @@ h1, h2, h3 {
 .stTextInput input,
 .stNumberInput input,
 .stSelectbox div[data-baseweb="select"] {
-    background-color: white;
-color: black;
-border-radius: 8px;
+    background-color: black;
+    border-radius: 8px;
 }
 
 /* Cards */
@@ -97,26 +96,24 @@ st.subheader("📲Input Detail")
 
 kpi1,kpi2,kpi3,kpi4=st.columns(4)
 with kpi1:
-    loction=st.selectbox("Choose Location",["Indore","Londan","Rajasthan"])
+    Location=st.selectbox("Choose Condition",["Dewas","Indore","Ujjain"])
 with kpi2:
-      Age_years=st.number_input('Enter Age of House:',min_value=0,max_value=4,step=1)
+      Age_of_House=st.number_input('Enter Age of House:',min_value=0,max_value=100,step=1)
 with kpi3:
      Area_sqft=st.number_input('Enter Area_sqft')
 with kpi4:     
      Bedrooms=st.number_input('Enter Bedrooms Number',min_value=1,max_value=10,step=1)
-
-
 if st.button('Submit'):
 
 
     st.divider()
     data={
-      "Rajasthan":2,
+      "Ujjain":2,
       "Indore":1,
-      "Londan":0
+      "Dewas":0
 }
 
-    res=model.predict([[Age_years,Bedrooms,Area_sqft,data.get(loction) ]])
+    res=model.predict([[Area_sqft,Bedrooms,Age_of_House,data.get(Location)]])
     col1,col2=st.columns(2)
 
     with col1:
@@ -124,16 +121,16 @@ if st.button('Submit'):
          
     with col2:
         st.success("Prediction Result 👇")
-        st.header(f"₹ {float(res[0]):,.2f}")
+        st.header(f"₹ {float(res[0]):,.2f}L")
         st.divider()
         st.write("Your input Summary")
         col1,col2,col3,col4=st.columns(4)
         with col1:
-            st.write("📍location ")
-            st.write(loction)
+            st.write("📍Location ")
+            st.write(Location)
         with col2:
                     st.write("📆 Age of House ")
-                    st.write(Age_years)
+                    st.write(Age_of_House)
         with col3:
                     st.write("▣ Area_sqft ")
                     st.write(Area_sqft)
